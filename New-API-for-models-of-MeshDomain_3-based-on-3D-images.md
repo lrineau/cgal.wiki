@@ -57,16 +57,16 @@ public:
   template <typename Functor>
   static
   Labeled_image_mesh_domain_3<GT>
-  gray_image_mesh_domain(CGAL::Image_3 image,
-                         Functor image_values_to_subdomain_indices,
-                         double relative_error_bound = 1e-6);
+  create_gray_image_mesh_domain(CGAL::Image_3 image,
+                                Functor image_values_to_subdomain_indices,
+                                double relative_error_bound = 1e-6);
 
   template <typename Functor>
   static
   Labeled_image_mesh_domain_3<GT>
-  labeled_image_mesh_domain(CGAL::Image_3 image,
-                            Functor image_values_to_subdomain_indices,
-                            double relative_error_bound = 1e-6);
+  create_labeled_image_mesh_domain(CGAL::Image_3 image,
+                                   Functor image_values_to_subdomain_indices,
+                                   double relative_error_bound = 1e-6);
   // [...]
 };
 ```
@@ -91,7 +91,7 @@ Concrete usage would be:
 typedef CGAL::Labeled_mesh_domain_3<CGAL::Epick> Domain;
 
 // using named constructors:
-Domain domain = Domain::gray_image_mesh_domain(my_image, my_functor);
+Domain domain = Domain::create_gray_image_mesh_domain(my_image, my_functor);
 
 // using the constructors with tags:
 Domain domain(my_image, CGAL::Gray_image_mesh_domain_tag(), my_functor);
