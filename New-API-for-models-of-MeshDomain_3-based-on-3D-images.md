@@ -58,7 +58,6 @@ public:
   static
   Labeled_image_mesh_domain_3<GT>
   gray_image_mesh_domain(CGAL::Image_3 image,
-                         CGAL::Gray_image_mesh_domain_tag,
                          Functor image_values_to_subdomain_indices,
                          double relative_error_bound = 1e-6);
 
@@ -66,7 +65,6 @@ public:
   static
   Labeled_image_mesh_domain_3<GT>
   labeled_image_mesh_domain(CGAL::Image_3 image,
-                            CGAL::Labeled_image_mesh_domain_tag,
                             Functor image_values_to_subdomain_indices,
                             double relative_error_bound = 1e-6);
   // [...]
