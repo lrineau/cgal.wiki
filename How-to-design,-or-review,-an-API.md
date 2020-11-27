@@ -31,3 +31,14 @@ Member functions of a class implicitly take `*this` as the implicit object argum
 
 Exception: member functions prefixed with `static` are _static member functions_. They do not have the implicit object argument.
 
+## Review of a function signature
+
+While reading the code, the return type and the type of the arguments of functions or member functions should be sufficient to understand what are the inputs and outputs of a function. That means functions with side-effects should be limited to non-`const` member functions with clear semantic.
+
+## Recommendations
+
+- By default, [make member functions `const`](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rconst-fct).
+- Qualify member functions with `static` if they do not read or modify the object.
+- Avoid side-effects: it should be limited to non-`const` member functions with a clear semantic.
+- Avoid input/output parameter, so that the reader of the code can assume that non-`const` parameters are output parameters.
+- Avoid output parameters, and prefer a return value.
