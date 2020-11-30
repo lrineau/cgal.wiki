@@ -1,3 +1,16 @@
+<!--TOC-->
+
+# Table of Contents
+* [Functions](#functions)
+  * [Inputs, outputs, and side-effects](#inputs-outputs-and-side-effects)
+    * [Categories of parameters](#categories-of-parameters)
+  * [Member functions](#member-functions)
+  * [Pure functions](#pure-functions)
+  * [Review of a function signature](#review-of-a-function-signature)
+  * [Recommendations](#recommendations)
+
+<!--TOC-->
+
 I want to write my ideas I have about the review and the design of an API (_application programming interface_). The design of an API should tend to promote interfaces that are easy to review and to understand. That is not only important for people trying to understand or review your code, but also for yourself, when you will try to understand and maintain your own code, a few weeks or months after it was first written.
 
 # Functions
