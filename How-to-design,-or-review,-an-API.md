@@ -8,6 +8,11 @@
   * [Pure functions](#pure-functions)
   * [Review of a function signature](#review-of-a-function-signature)
   * [Recommendations](#recommendations)
+* [Review functions bodies, and split into smaller functions](#review-functions-bodies-and-split-into-smaller-functions)
+  * [Name of a function](#name-of-a-function)
+  * [Keep functions short and simple](#keep-functions-short-and-simple)
+    * [Avoid copy-pasting inside the body of a function](#avoid-copy-pasting-inside-the-body-of-a-function)
+    * [How to split a functions into smaller ones](#how-to-split-a-functions-into-smaller-ones)
 
 <!--TOC-->
 
@@ -62,3 +67,37 @@ While reading the code, the return type and the type of the arguments of functio
 - Avoid side-effects: it should be limited to non-`const` member functions with a clear and documented semantic.
 - Avoid input/output parameters, so that the reader of the code can assume any reference to non-`const` is an output parameters.
 - Avoid output parameters, and prefer a return value.
+
+
+# Review functions bodies, and split into smaller functions
+
+The first three rules about functions, in the [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) are:
+- [_“Package” meaningful operations as carefully named functions_](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rf-package),
+- [_A function should perform a single logical operation_](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rf-logical), and
+- [_Keep functions short and simple_](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rf-single).
+
+During a frenetic prototyping phase, we are very frequent quite far from following those three rules.
+
+## Name of a function
+
+If a function is carefully named, and its inputs and outputs are clearly defined by the signature, then the documentation is a least redundant and maybe useless. We should always try to reach that sort of clarity.
+
+## Keep functions short and simple
+
+A function should have a well defined behavior, and should be kept short. If the function body does not fit in one screen, then you should consider refactor its body into small functions with well defined behaviors (well defined input/outputs, and an explicit name).
+
+### Avoid copy-pasting inside the body of a function
+
+If several ranges of code where written using copy-paste-modify, then they are good candidates for a function. Identify what differs between the different versions of the copy-pasted piece of code. Those differences will probably define the inputs and outputs of the function to create. That function does not need to be part of the API of the code:
+  - If functions definitions are in a `.cpp` file different from the header that defines them, then the new function can be a new function defined in the `.cpp` file, but not declared in the header.
+  - It can also be a [lambda-expression](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp) (an _anonymous function object_) that is defined in the bigger function and then used several times in it.
+  - It can be a `private` function of a class.
+
+### How to split a functions into smaller ones
+
+A function with a large body is certainly composed of blocks of code. Identify loops bodies, blocks in `if`-statements. You may also identify consecutive lines of code that share a purpose (like the initialization of a complicated data-structure). Given those blocks:
+  - identify what are the inputs and outputs of the block,
+  - the wanted behavior of the block.
+  - Try to name the block.
+
+Then the block is ready to become a function.
