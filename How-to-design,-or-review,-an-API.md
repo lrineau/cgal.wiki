@@ -80,7 +80,7 @@ During a frenetic prototyping phase, we are very frequent quite far from followi
 
 ## Name of a function
 
-If a function is carefully named, and its inputs and outputs are clearly defined by the signature, then the documentation is a least redundant and maybe useless. We should always try to reach that sort of clarity.
+If a function is carefully named, and its inputs and outputs are clearly defined by the signature, then the documentation is at least redundant and maybe useless. We should always try to reach that sort of clarity.
 
 ## Keep functions short and simple
 
@@ -88,7 +88,7 @@ A function should have a well defined behavior, and should be kept short. If the
 
 ### Avoid copy-pasting inside the body of a function
 
-If several ranges of code where written using copy-paste-modify, then they are good candidates for a function. Identify what differs between the different versions of the copy-pasted piece of code. Those differences will probably define the inputs and outputs of the function to create. That function does not need to be part of the API of the code:
+If several ranges of code were written using copy-paste-modify, then they are good candidates for a function. Identify what differs between the different versions of the copy-pasted piece of code. Those differences will probably define the inputs and outputs of the function to create. That function does not need to be part of the API of the code:
   - If functions definitions are in a `.cpp` file different from the header that defines them, then the new function can be a new function defined in the `.cpp` file, but not declared in the header.
   - It can also be a [lambda-expression](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp) (an _anonymous function object_) that is defined in the bigger function and then used several times in it.
   - It can be a `private` function of a class.
