@@ -63,7 +63,7 @@ While reading the code, the return type and the type of the arguments of functio
 ## Recommendations
 
 - By default, [make member functions `const`](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rconst-fct).
-- Qualify member functions with `static` if they do not read or modify the object when possible.
+- Qualify member functions with `static` if they do not read or modify the object, when possible.
 - Avoid side-effects: it should be limited to non-`const` member functions with a clear and documented semantic.
 - Avoid input/output parameters, so that the reader of the code can assume any reference to non-`const` is an output parameters.
 - Avoid output parameters, and prefer a return value.
