@@ -1,3 +1,3 @@
 Welcome to the `lrineau/cgal` wiki!
 
-Essai de notification (5)
+Essai de notification (6)
